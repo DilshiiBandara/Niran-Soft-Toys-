@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niran Soft Toys — Home</title>
+  <style>
+    :root {
+      --bg: #fffaf7;
+      --surface: #ffffff;
+      --surface-soft: #fdf2f8;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #be185d;
+      --accent-dark: #9d174d;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Top Header & Navigation Tabs + Cart */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-tab {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+    }
+
+    .nav-tab.shop-tab {
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      border: 1px solid #fbcfe8;
+    }
+
+    .cart-btn,
+    .btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 0.95rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cart-btn:hover,
+    .btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-dark);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+    }
+
+    /* Slide-Over Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -370px;
+      width: min(370px, 100vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.1);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.2s ease;
+      z-index: 40;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .cart-items {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0;
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .remove-btn {
+      background: #fee2e2;
+      color: #991b1b;
+      border: none;
+      border-radius: 6px;
+      padding: 0.25rem 0.55rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .status-msg {
+      font-size: 0.9rem;
+      color: var(--accent-dark);
+      min-height: 1.2em;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 2.25rem;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      line-height: 1.2;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .hero-visual {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .hero-visual img {
+      max-width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Main Two-Column Home Split: Left = Varieties + Reviews/Snaps, Right = Gift Assortment Column */
+    .home-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-box h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.35rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .badge {
+      align-self: flex-start;
+      background: #fce7f3;
+      color: var(--accent-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    /* Dedicated Gift Assortment Column */
+    .assortment-column {
+      position: sticky;
+      top: 4.75rem;
+      background: var(--surface);
+      border: 2px solid #fbcfe8;
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .assortment-column h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--accent-dark);
+    }
+
+    .bundle-card {
+      background: var(--surface-soft);
+      border: 1px solid #f9a8d4;
+      border-radius: 12px;
+      padding: 0.95rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    /* Customer Snaps */
+    .snaps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .snap-tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem;
+      text-align: center;
+    }
+
+    .snap-tile img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 0.45rem;
+    }
+
+    .snap-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .stars {
+      color: #d97706;
+      font-size: 0.95rem;
+    }
+
+    .reviewer {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Info Sections (About, Careers, Contact) */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    label {
+      display: grid;
+      gap: 0.25rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font: inherit;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .home-split {
+        grid-template-columns: 1fr;
+      }
+
+      .assortment-column {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Header with Required Tabs & Top-Right Cart -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand">Niran Soft Toys</a>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <a href="#about-us" class="nav-tab">About Us</a>
+        <a href="#contact-us" class="nav-tab">Contact Us</a>
+        <a href="#careers" class="nav-tab">Careers</a>
+        <a href="shop.html" class="nav-tab shop-tab">Shop Now</a>
+      </nav>
+
+      <button id="cart-toggle" class="cart-btn" type="button" aria-label="Open shopping cart">
+        Cart (<span id="cart-count">0</span>) — <span id="cart-total">LKR 0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Shopping Cart</h2>
+      <button id="cart-close" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <ul id="cart-items" class="cart-items"></ul>
+    <div>
+      <p><strong>Subtotal:</strong> <span id="drawer-total">LKR 0</span></p>
+      <button id="checkout-btn" class="btn" type="button" style="width: 100%;">Proceed to Order</button>
+      <p id="checkout-msg" class="status-msg"></p>
+    </div>
+  </aside>
+
+  <main id="home" class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div>
+        <span class="badge">Plush Toys &amp; Chocolate Gift Bundles</span>
+        <h1>Soft Hugs &amp; Sweet Surprises from Niran Soft Toys</h1>
+        <p class="lead">
+          Explore our main soft toy varieties, read customer reviews and snaps, or pick a ready-to-gift
+          chocolate and plush assortment pack.
+        </p>
+        <div class="hero-actions">
+          <a href="#varieties" class="btn">Explore Varieties</a>
+          <a href="shop.html" class="btn btn-outline">Go to Full Shop</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img
+          src="https://cdn.zeptonow.com/production/ik-seo/cms/product_variant/8cacda21-0e8f-4c96-af09-95b7d843441d/ToyTales-Teddy-Bear-Soft-Toy.png"
+          alt="Cream teddy bear soft toy with brown ribbon"
+        />
+        <p class="snap-caption">Featured Soft Toy Variety</p>
+      </div>
+    </section>
+
+    <!-- Main Home Split: Left (Main Varieties + Reviews & Snaps) | Right (Gift Assortment Column) -->
+    <div class="home-split">
+      <div>
+        <!-- Main Varieties Offered -->
+        <section id="varieties" class="section-box">
+          <h2>Main Soft Toy Varieties</h2>
+          <p class="lead">Update names and prices to match your Niran Soft Toys catalog.</p>
+          <div class="grid-2">
+            <article class="card">
+              <span class="badge">Classic</span>
+              <h3>Teddy Bears</h3>
+              <p>Plush bears in mini, medium, and giant sizes for kids and gifts.</p>
+              <p class="price">From LKR 1,850</p>
+              <button class="btn add-btn" type="button" data-name="Teddy Bear Variety" data-price="1850">Add to Cart</button>
+            </article>
+
+            <article class="card">
+              <span class="badge">Popular</span>
+              <h3>Bunnies &amp; Characters</h3>
+              <p>Long-ear bunnies, dinos, and cute character plushies.</p>
+              <p class="price">From LKR 2,100</p>
+              <button class="btn add-btn" type="button" data-name="Bunny & Character Plush" data-price="2100">Add to Cart</button>
+            </article>
+
+            <article class="card">
+              <span class="badge">Cuddle</span>
+              <h3>Bolsters &amp; Cushion Plush</h3>
+              <p>Extra-soft hugging cushions and bolsters for bedtime or room decor.</p>
+              <p class="price">From LKR 2,650</p>
+              <button class="btn add-btn" type="button" data-name="Cushion & Bolster Plush" data-price="2650">Add to Cart</button>
+            </article>
+
+            <article class="card">
+              <span class="badge">Seasonal</span>
+              <h3>Keychains &amp; Mini Plush</h3>
+              <p>Pocket-sized soft toys ideal for bags, favors, and small surprises.</p>
+              <p class="price">From LKR 1,150</p>
+              <button class="btn add-btn" type="button" data-name="Mini & Keychain Plush" data-price="1150">Add to Cart</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- Customer Reviews & Customer Snaps -->
+        <section id="reviews-snaps" class="section-box">
+          <h2>Customer Reviews &amp; Customer Snaps</h2>
+          <p class="lead">Recent feedback and photos shared by happy buyers.</p>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="stars">★★★★★</div>
+              <p>"Very soft plush and neat gift packing. Ordered for a birthday surprise."</p>
+              <div class="reviewer">— Dilani M.</div>
+            </article>
+
+            <article class="card">
+              <div class="stars">★★★★★</div>
+              <p>"The chocolate and teddy bundle looked great and arrived on time."</p>
+              <div class="reviewer">— Kavindu P.</div>
+            </article>
+          </div>
+
+          <div class="snaps-grid">
+            <figure class="snap-tile" style="margin: 0;">
