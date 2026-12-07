@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Niran Soft Toys — Cohesive Beige Aesthetic Stylesheet
+   ========================================================================== */
+
+/* Single unified font across the entire site */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap");
+
+:root {
+  /* Warm Beige & Cream Palette */
+  --beige-bg: #f5efe6;
+  --beige-paper: #faf6f0;
+  --beige-surface: #efe6d8;
+  --beige-sand: #e3d5c1;
+  --beige-taupe: #cbb79d;
+  --beige-border: #d9c8b2;
+
+  /* Ink & Accents */
+  --ink-primary: #3b2f26;
+  --ink-secondary: #6b5848;
+  --ink-muted: #8c7765;
+  --accent-caramel: #9c6b43;
+  --accent-caramel-dark: #7d5230;
+  --accent-blush-beige: #e8d5c4;
+
+  /* Unified Typography */
+  --font-unified: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  /* Soft Radii & Shadows */
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 28px rgba(59, 47, 38, 0.06);
+  --shadow-float: 0 16px 36px rgba(59, 47, 38, 0.12);
+}
+
+/* Enforce one consistent font across every element */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-family: var(--font-unified) !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--beige-bg);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(232, 213, 196, 0.55), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(227, 213, 193, 0.6), transparent 40%),
+    linear-gradient(180deg, var(--beige-bg) 0%, var(--beige-paper) 55%, var(--beige-bg) 100%);
+  color: var(--ink-primary);
+  font-size: 18px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Header, Navigation Tabs, Shop Bar & Top-Right Cart
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 246, 240, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--beige-border);
+}
+
+.header-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0.85rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.brand {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+
+.brand span,
+.brand em {
+  color: var(--accent-caramel);
+  font-style: italic;
+}
+
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nav-tab {
+  position: relative;
+  text-decoration: none;
+  color: var(--ink-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  transition: all 0.22s ease;
+}
+
+.nav-tab:hover,
+.nav-tab.active {
+  background: var(--beige-surface);
+  border-color: var(--beige-border);
+  color: var(--accent-caramel-dark);
+}
+
+/* Shop Bar & Separated Soft Toys / Gift Assortments Sub-Menu */
+.shop-nav-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.shop-bar,
+.shop-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--beige-surface);
+  border: 1px solid var(--beige-border);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.shop-category-link {
+  text-decoration: none;
+  color: var(--ink-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.32rem 0.8rem;
+  border-radius: var(--radius-pill);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.shop-category-link:hover {
+  background: var(--accent-caramel);
+  color: var(--beige-paper);
+}
+
+.shop-divider {
+  color: var(--beige-taupe);
+  user-select: none;
+}
+
+/* Top-Right Cart Button */
+.cart-btn {
+  background: var(--accent-caramel);
+  color: var(--beige-paper);
+  border: 1px solid var(--accent-caramel-dark);
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 1.15rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cart-btn:hover {
+  background: var(--accent-caramel-dark);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Slide-Over Cart Drawer
+   ========================================================================== */
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: -390px;
+  width: min(390px, 100vw);
+  height: 100vh;
+  background: var(--beige-paper);
+  border-left: 1px solid var(--beige-border);
+  box-shadow: var(--shadow-float);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 60;
+}
+
+.cart-drawer.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--beige-border);
+  padding-bottom: 0.8rem;
+}
+
+.cart-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.cart-items {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.cart-item {
+  background: var(--beige-surface);
+  border: 1px solid var(--beige-border);
+  border-radius: 16px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.remove-btn {
+  background: var(--beige-sand);
+  color: var(--ink-primary);
+  border: 1px solid var(--beige-taupe);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: var(--beige-taupe);
+}
+
+/* ==========================================================================
+   Oval Image Frames & Moving Home Product Showcase
+   ========================================================================== */
+
+.oval-frame {
+  width: 210px;
+  height: 150px;
+  margin: 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--beige-taupe);
+  background: var(--beige-surface);
+  box-shadow: inset 0 0 0 4px var(--beige-paper), var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.oval-frame--lg {
+  width: 270px;
+  height: 190px;
+}
+
+.oval-frame--sm {
+  width: 155px;
+  height: 112px;
+}
+
+.oval-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.45s ease;
+}
+
+.card:hover .oval-frame,
+.bundle-card:hover .
